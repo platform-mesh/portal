@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g. 1.2.0 or 1.2.0-rc.1). The tag is created on the latest commit of the selected branch.'
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -13,7 +19,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  tag:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    uses: platform-mesh/.github/.github/workflows/job-tag-version.yml@15b291d550257bc590a89917bfbbe0e30bf08895 # zizmor: ignore[stale-action-refs]
+    permissions:
+      contents: read
+    with:
+      version: ${{ inputs.version }}
+    secrets:
+      PM_PUBLISHER_PRIVATE_KEY: ${{ secrets.PM_PUBLISHER_PRIVATE_KEY }}
+
   version:
+    if: ${{ github.event_name == 'push' }}
     uses: platform-mesh/.github/.github/workflows/job-tag-version.yml@15b291d550257bc590a89917bfbbe0e30bf08895 # zizmor: ignore[stale-action-refs]
     permissions:
       contents: read

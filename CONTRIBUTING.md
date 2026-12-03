@@ -233,7 +233,11 @@ Run `npm test` in the root directory of the repository to execute the frontend a
 
 ## Releasing
 
-Merging to `main` does not release anything. A release is created by pushing a version tag:
+Merging to `main` does not release anything. A release is created by a version tag.
+
+To create the tag from GitHub, open **Actions → release → Run workflow**, select the branch and enter the version, for example `1.2.0` or `1.2.0-rc.1`. The workflow checks the version, tags the latest commit of the branch and starts the release for the tag.
+
+You can also push the tag yourself:
 
 ```sh
 git switch main
